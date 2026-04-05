@@ -1,0 +1,157 @@
+{
+  "info": {
+    "name": "Clientes API",
+    "_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "description": "CRUD de Clientes — Teste Técnico Laravel",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Listar todos os clientes",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/clientes",
+          "host": ["{{base_url}}"],
+          "path": ["clientes"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Buscar cliente por ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/clientes/1",
+          "host": ["{{base_url}}"],
+          "path": ["clientes", "1"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Criar cliente",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"João Silva\",\n  \"email\": \"joao.silva@example.com\",\n  \"telefone\": \"(11) 91234-5678\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/clientes",
+          "host": ["{{base_url}}"],
+          "path": ["clientes"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Atualizar cliente",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"João Silva Atualizado\",\n  \"email\": \"joao.novo@example.com\",\n  \"telefone\": \"(11) 99999-0000\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/clientes/1",
+          "host": ["{{base_url}}"],
+          "path": ["clientes", "1"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Remover cliente",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/clientes/1",
+          "host": ["{{base_url}}"],
+          "path": ["clientes", "1"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[Erro] Criar com email duplicado",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Outro Nome\",\n  \"email\": \"joao.silva@example.com\",\n  \"telefone\": \"(11) 91111-2222\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/clientes",
+          "host": ["{{base_url}}"],
+          "path": ["clientes"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[Erro] Criar sem campos obrigatórios",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": {
+          "raw": "{{base_url}}/clientes",
+          "host": ["{{base_url}}"],
+          "path": ["clientes"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[Erro] Buscar cliente inexistente",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/clientes/9999",
+          "host": ["{{base_url}}"],
+          "path": ["clientes", "9999"]
+        }
+      },
+      "response": []
+    }
+  ]
+}
